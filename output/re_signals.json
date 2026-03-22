@@ -1,0 +1,604 @@
+{
+  "generated_at": "2026-03-21T03:08:50.480656Z",
+  "mortgage_rate": 7.0,
+  "zips": {
+    "92562": {
+      "zip_code": "92562",
+      "area_name": "Murrieta West",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 648000.0,
+        "median_dom": 23.0,
+        "sale_to_list_ratio": 1.0,
+        "inventory": 298.0,
+        "price_drops_pct": null,
+        "homes_sold": 298.0,
+        "new_listings": null
+      },
+      "derived": {
+        "price_momentum_4w_pct": 6.2295,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": 0.9729,
+        "sale_to_list_signal": "hot",
+        "affordability_index": 58.64
+      },
+      "conviction_score": 81.25,
+      "market_signal": "STRONG BUY WINDOW",
+      "size_badge": "Strong Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 648000.0,
+        "forecast_30d": 621532.0,
+        "forecast_60d": 658724.0,
+        "forecast_90d": 637382.0,
+        "lower_bound_90d": 627112.0,
+        "upper_bound_90d": 648023.0,
+        "pct_change_90d": -1.64,
+        "trend_direction": "down"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 1,
+      "budget_listings": [
+        {
+          "address": "27569 Viridian St #1, Murrieta",
+          "price": 406800,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1198,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": null,
+          "zpid": "500001"
+        }
+      ],
+      "budget_by_type": {
+        "Condo": 1
+      }
+    },
+    "92563": {
+      "zip_code": "92563",
+      "area_name": "Murrieta East",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 699900.0,
+        "median_dom": 15.0,
+        "sale_to_list_ratio": null,
+        "inventory": 188.0,
+        "price_drops_pct": null,
+        "homes_sold": null,
+        "new_listings": null
+      },
+      "derived": {
+        "price_momentum_4w_pct": 14.7377,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": 0.9729,
+        "sale_to_list_signal": "neutral",
+        "affordability_index": 54.3
+      },
+      "conviction_score": 68.43,
+      "market_signal": "BUY WINDOW",
+      "size_badge": "Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 699900.0,
+        "forecast_30d": 604561.0,
+        "forecast_60d": 647810.0,
+        "forecast_90d": 631878.0,
+        "lower_bound_90d": 620923.0,
+        "upper_bound_90d": 642196.0,
+        "pct_change_90d": -9.72,
+        "trend_direction": "down"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 2,
+      "budget_listings": [
+        {
+          "address": "29120 Calle Cisne, Murrieta",
+          "price": 434990,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1730,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": 1,
+          "zpid": "500003"
+        },
+        {
+          "address": "28282 Socorro St #100, Murrieta",
+          "price": 439000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1156,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": null,
+          "zpid": "500002"
+        }
+      ],
+      "budget_by_type": {
+        "Condo": 2
+      }
+    },
+    "92590": {
+      "zip_code": "92590",
+      "area_name": "Temecula West",
+      "latest_period": "2026-02-28 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 600000.0,
+        "median_dom": 73.0,
+        "sale_to_list_ratio": 0.9842,
+        "inventory": 7942.0,
+        "price_drops_pct": 23.94,
+        "homes_sold": 1886.0,
+        "new_listings": 2751.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -0.1664,
+        "dom_trend": "expanding",
+        "inventory_pressure": "medium",
+        "price_cut_acceleration": 0.9729,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 63.34
+      },
+      "conviction_score": 66.58,
+      "market_signal": "BUY WINDOW",
+      "size_badge": "Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 600000.0,
+        "forecast_30d": 615431.0,
+        "forecast_60d": 618718.0,
+        "forecast_90d": 625133.0,
+        "lower_bound_90d": 612907.0,
+        "upper_bound_90d": 635731.0,
+        "pct_change_90d": 4.19,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 0,
+      "budget_listings": [],
+      "budget_by_type": {}
+    },
+    "92591": {
+      "zip_code": "92591",
+      "area_name": "Temecula Central",
+      "latest_period": "2026-02-28 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 600000.0,
+        "median_dom": 73.0,
+        "sale_to_list_ratio": 0.9842,
+        "inventory": 7942.0,
+        "price_drops_pct": 23.94,
+        "homes_sold": 1886.0,
+        "new_listings": 2751.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -0.1664,
+        "dom_trend": "expanding",
+        "inventory_pressure": "medium",
+        "price_cut_acceleration": 0.9729,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 63.34
+      },
+      "conviction_score": 66.58,
+      "market_signal": "BUY WINDOW",
+      "size_badge": "Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 600000.0,
+        "forecast_30d": 615431.0,
+        "forecast_60d": 618718.0,
+        "forecast_90d": 625133.0,
+        "lower_bound_90d": 614297.0,
+        "upper_bound_90d": 635983.0,
+        "pct_change_90d": 4.19,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 2,
+      "budget_listings": [
+        {
+          "address": "31130 S General Kearny Rd #151, Temecula",
+          "price": 169000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": null,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500010"
+        },
+        {
+          "address": "31130 S General Kearny Rd Space 128, Temecula",
+          "price": 289000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1344,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500011"
+        }
+      ],
+      "budget_by_type": {
+        "Manufactured": 2
+      }
+    },
+    "92592": {
+      "zip_code": "92592",
+      "area_name": "Temecula Wine Country",
+      "latest_period": "2026-02-28 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 600000.0,
+        "median_dom": 73.0,
+        "sale_to_list_ratio": 0.9842,
+        "inventory": 7942.0,
+        "price_drops_pct": 23.94,
+        "homes_sold": 1886.0,
+        "new_listings": 2751.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -0.1664,
+        "dom_trend": "expanding",
+        "inventory_pressure": "medium",
+        "price_cut_acceleration": 0.9729,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 63.34
+      },
+      "conviction_score": 66.58,
+      "market_signal": "BUY WINDOW",
+      "size_badge": "Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 600000.0,
+        "forecast_30d": 615431.0,
+        "forecast_60d": 618718.0,
+        "forecast_90d": 625133.0,
+        "lower_bound_90d": 613998.0,
+        "upper_bound_90d": 636781.0,
+        "pct_change_90d": 4.19,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 4,
+      "budget_listings": [
+        {
+          "address": "31277 David Ln, Temecula",
+          "price": 365000,
+          "beds": 1,
+          "baths": 1.0,
+          "sqft": 864,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": 11,
+          "zpid": "500012"
+        },
+        {
+          "address": "44660 La Paz Rd, Temecula",
+          "price": 409000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1080,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": 4,
+          "zpid": "500013"
+        },
+        {
+          "address": "32333 Park Pl, Temecula",
+          "price": 430000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1440,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500015"
+        },
+        {
+          "address": "44671 La Paz Rd, Temecula",
+          "price": 437000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1080,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": 1,
+          "zpid": "500014"
+        }
+      ],
+      "budget_by_type": {
+        "Condo": 3,
+        "Manufactured": 1
+      }
+    },
+    "92584": {
+      "zip_code": "92584",
+      "area_name": "Menifee East",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 545000.0,
+        "median_dom": 28.0,
+        "sale_to_list_ratio": 0.995,
+        "inventory": 35.0,
+        "price_drops_pct": 12.0,
+        "homes_sold": 8.0,
+        "new_listings": 12.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -9.1667,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": -11.936,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 69.73
+      },
+      "conviction_score": 58.96,
+      "market_signal": "NEUTRAL",
+      "size_badge": "Hold",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 545000.0,
+        "forecast_30d": 586633.0,
+        "forecast_60d": 586632.0,
+        "forecast_90d": 589676.0,
+        "lower_bound_90d": 568834.0,
+        "upper_bound_90d": 610364.0,
+        "pct_change_90d": 8.2,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 0,
+      "budget_listings": [],
+      "budget_by_type": {}
+    },
+    "92585": {
+      "zip_code": "92585",
+      "area_name": "Menifee North",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 580000.0,
+        "median_dom": 28.0,
+        "sale_to_list_ratio": 0.995,
+        "inventory": 35.0,
+        "price_drops_pct": 12.0,
+        "homes_sold": 8.0,
+        "new_listings": 12.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -3.3333,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": -11.936,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 65.52
+      },
+      "conviction_score": 63.03,
+      "market_signal": "BUY WINDOW",
+      "size_badge": "Add",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 580000.0,
+        "forecast_30d": 611543.0,
+        "forecast_60d": 611287.0,
+        "forecast_90d": 611942.0,
+        "lower_bound_90d": 599525.0,
+        "upper_bound_90d": 624229.0,
+        "pct_change_90d": 5.51,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 0,
+      "budget_listings": [],
+      "budget_by_type": {}
+    },
+    "92586": {
+      "zip_code": "92586",
+      "area_name": "Sun City (Menifee)",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 480000.0,
+        "median_dom": 28.0,
+        "sale_to_list_ratio": 0.995,
+        "inventory": 35.0,
+        "price_drops_pct": 12.0,
+        "homes_sold": 8.0,
+        "new_listings": 12.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -20.0,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": -11.936,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 79.17
+      },
+      "conviction_score": 55.42,
+      "market_signal": "NEUTRAL",
+      "size_badge": "Hold",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 480000.0,
+        "forecast_30d": 552066.0,
+        "forecast_60d": 552585.0,
+        "forecast_90d": 558962.0,
+        "lower_bound_90d": 518864.0,
+        "upper_bound_90d": 598008.0,
+        "pct_change_90d": 16.45,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 6,
+      "budget_listings": [
+        {
+          "address": "27250 Murrieta Rd Space 390, Menifee",
+          "price": 134000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1172,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500005"
+        },
+        {
+          "address": "27701 Murrieta Rd #246, Menifee",
+          "price": 135000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1344,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500006"
+        },
+        {
+          "address": "27250 Murrieta Rd Space 2, Sun City",
+          "price": 149000,
+          "beds": 3,
+          "baths": 2.0,
+          "sqft": 1666,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500007"
+        },
+        {
+          "address": "27250 Murrieta Rd #339, Sun City",
+          "price": 169900,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1508,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500008"
+        },
+        {
+          "address": "27701 Murrieta Rd #106, Menifee",
+          "price": 187000,
+          "beds": 3,
+          "baths": 2.0,
+          "sqft": 1440,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500009"
+        },
+        {
+          "address": "25941 Lancaster Dr, Menifee",
+          "price": 320000,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1408,
+          "home_type": "Condo",
+          "home_type_raw": "CONDO",
+          "dom": null,
+          "zpid": "500004"
+        }
+      ],
+      "budget_by_type": {
+        "Manufactured": 5,
+        "Condo": 1
+      }
+    },
+    "92595": {
+      "zip_code": "92595",
+      "area_name": "Wildomar",
+      "latest_period": "2026-03-15 00:00:00",
+      "computed_at": "2026-03-21T03:08:50.480656Z",
+      "metrics": {
+        "median_sale_price": 520000.0,
+        "median_dom": 28.0,
+        "sale_to_list_ratio": 0.995,
+        "inventory": 35.0,
+        "price_drops_pct": 12.0,
+        "homes_sold": 8.0,
+        "new_listings": 12.0
+      },
+      "derived": {
+        "price_momentum_4w_pct": -13.3333,
+        "dom_trend": "tightening",
+        "inventory_pressure": "low",
+        "price_cut_acceleration": -11.936,
+        "sale_to_list_signal": "warm",
+        "affordability_index": 73.08
+      },
+      "conviction_score": 56.09,
+      "market_signal": "NEUTRAL",
+      "size_badge": "Hold",
+      "mortgage_rate": 7.0,
+      "ai_commentary": "Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.",
+      "forecast": {
+        "current_price": 520000.0,
+        "forecast_30d": 571557.0,
+        "forecast_60d": 571817.0,
+        "forecast_90d": 577291.0,
+        "lower_bound_90d": 548875.0,
+        "upper_bound_90d": 601899.0,
+        "pct_change_90d": 11.02,
+        "trend_direction": "up"
+      },
+      "budget_cap": 450000,
+      "budget_listings_count": 3,
+      "budget_listings": [
+        {
+          "address": "33381 Barley Ln, Wildomar",
+          "price": 399900,
+          "beds": 2,
+          "baths": 2.0,
+          "sqft": 1440,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500016"
+        },
+        {
+          "address": "33410 Hidden Hollow Dr, Wildomar",
+          "price": 425000,
+          "beds": 3,
+          "baths": 2.0,
+          "sqft": 1248,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500018"
+        },
+        {
+          "address": "32802 Sheila Ln, Wildomar",
+          "price": 430000,
+          "beds": 3,
+          "baths": 2.0,
+          "sqft": 1440,
+          "home_type": "Manufactured",
+          "home_type_raw": "MANUFACTURED",
+          "dom": null,
+          "zpid": "500017"
+        }
+      ],
+      "budget_by_type": {
+        "Manufactured": 3
+      }
+    }
+  },
+  "market_summary": "Southwest Riverside County market intelligence is active and tracking key signals. Set ANTHROPIC_API_KEY to enable AI-generated market summaries. Murrieta and Temecula continue to be monitored across all five ZIP codes. Review the signals table and alerts panel for current market conditions. Forecasts are updated on each pipeline run using the latest available data.",
+  "forecast_updated_at": "2026-03-21T03:08:50.685249Z"
+}

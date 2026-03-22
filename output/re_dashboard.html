@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="300">
+  <title>RE Market Intelligence — Murrieta / Temecula</title>
+  
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg:      #0d0f14;
+        --bg2:     #151820;
+        --bg3:     #1e2230;
+        --border:  #2a2f3d;
+        --text:    #e2e8f0;
+        --muted:   #64748b;
+        --accent:  #3b82f6;
+        --green:   #4ade80;
+        --red:     #ef4444;
+        --yellow:  #f59e0b;
+        --font:    'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 1.5;
+        min-height: 100vh;
+        padding: 0 0 60px 0;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      /* Header */
+      .header {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .header h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.3px;
+      }
+      .header-meta { font-size: 0.82rem; color: var(--muted); }
+      .rate-badge {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      /* Main layout */
+      .container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+      /* KPI Cards */
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      @media (max-width: 1100px) { .kpi-row { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 700px)  { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+      .kpi-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+      .kpi-value { font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1.1; }
+      .kpi-sub   { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+      .kpi-up    { color: var(--green); }
+      .kpi-down  { color: var(--red); }
+      /* Section headers */
+      .section-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--muted);
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      /* Alerts Panel */
+      .alerts-panel {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .alert-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .alert-item:last-child { border-bottom: none; }
+      .alert-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+      .alert-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
+      .alert-msg  { font-size: 0.88rem; color: var(--text); }
+      .alert-type { font-weight: 700; font-size: 0.78rem; }
+      .no-alerts  { color: var(--muted); font-style: italic; padding: 12px 0; }
+      /* Signal Table */
+      .signal-table-wrap {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 24px;
+        overflow-x: auto;
+      }
+      table { width: 100%; border-collapse: collapse; min-width: 900px; }
+      th {
+        background: var(--bg3);
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.87rem;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      tr:last-child td { border-bottom: none; }
+      tr:hover td { background: rgba(59,130,246,0.04); }
+      /* Neighborhood Cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .nb-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nb-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .nb-card-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+      .nb-card-zip   { font-size: 0.78rem; color: var(--muted); }
+      .nb-metric-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.84rem;
+      }
+      .nb-metric-row:last-child { border-bottom: none; }
+      .nb-label { color: var(--muted); }
+      .nb-value { font-weight: 600; color: var(--text); text-align: right; }
+      .nb-commentary {
+        background: var(--bg3);
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 0.82rem;
+        color: #a0aec0;
+        line-height: 1.6;
+        margin-top: 4px;
+        font-style: italic;
+      }
+      /* Forecast section */
+      .forecast-section {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .forecast-zip-block { margin-bottom: 24px; }
+      .forecast-zip-block:last-child { margin-bottom: 0; }
+      .forecast-zip-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+      .forecast-bars { display: flex; gap: 16px; align-items: flex-end; }
+      .fc-bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+      .fc-bar-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+      .fc-bar-value { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+      .fc-bar-outer {
+        width: 100%;
+        background: var(--bg3);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+        height: 80px;
+      }
+      .fc-bar-inner {
+        position: absolute;
+        bottom: 0;
+        left: 0; right: 0;
+        background: var(--accent);
+        border-radius: 4px 4px 0 0;
+        transition: height 0.3s ease;
+      }
+      .fc-bar-range {
+        background: rgba(59,130,246,0.18);
+        position: absolute;
+        bottom: 0;
+        left: 0; right: 0;
+        border-radius: 4px 4px 0 0;
+      }
+      .fc-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+      /* Area comparison */
+      .comparison-table {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 24px;
+        overflow-x: auto;
+      }
+      /* Sparkline */
+      .sparkline-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .sparkline-label { font-size: 0.75rem; color: var(--muted); width: 80px; flex-shrink: 0; }
+      .sparkline-svg { flex: 1; height: 32px; }
+      .spark-val { font-size: 0.75rem; color: var(--muted); width: 50px; text-align: right; flex-shrink: 0; }
+      /* Budget Watch Panel */
+      /* ─── Budget Watch Panel ─────────────────────────────────────── */
+      .budget-panel {
+        background: var(--bg2);
+        border: 2px solid #854d0e;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .budget-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .budget-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fbbf24;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .budget-count-badge {
+        background: #854d0e;
+        color: #fef08a;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 12px;
+      }
+      /* ZIP filter tabs */
+      .budget-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .budget-tab {
+        background: #1a1e2a;
+        border: 1px solid #854d0e;
+        border-radius: 6px;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 5px 12px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .budget-tab:hover { background: #2a2f3d; color: #e2e8f0; }
+      .budget-tab-active { background: #854d0e !important; color: #fef08a !important; }
+      .budget-tab-count {
+        background: rgba(0,0,0,0.35);
+        border-radius: 8px;
+        display: inline-block;
+        font-size: 0.7rem;
+        margin-left: 4px;
+        padding: 0 5px;
+      }
+      /* ZIP sections & type breakdown */
+      .budget-zip-section { margin-bottom: 18px; }
+      .budget-zip-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #f59e0b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #854d0e;
+      }
+      .budget-type-breakdown {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #854d0e;
+      }
+      .budget-type-chip {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 12px;
+        white-space: nowrap;
+      }
+      /* Listing cards */
+      .budget-card {
+        background: #1a1e2a;
+        border: 1px solid #2a2f3d;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      .budget-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px 4px;
+        gap: 12px;
+      }
+      .budget-card-addr {
+        color: #e2e8f0;
+        font-weight: 600;
+        font-size: 0.88rem;
+        text-decoration: none;
+        flex: 1;
+        min-width: 0;
+      }
+      .budget-card-addr:hover { color: #60a5fa; text-decoration: underline; }
+      .budget-card-price {
+        color: #fbbf24;
+        font-weight: 700;
+        font-size: 1.05rem;
+        white-space: nowrap;
+      }
+      .budget-card-meta {
+        padding: 4px 14px 10px;
+        font-size: 0.78rem;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .budget-type-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .budget-dom { color: #64748b; font-size: 0.75rem; }
+      .budget-empty { color: #64748b; font-style: italic; font-size: 0.84rem; padding: 10px 2px; }
+      /* Investment analysis panel (inside each card) */
+      .invest-panel {
+        background: #0f1118;
+        border-top: 1px solid #2a2f3d;
+        padding: 12px 14px;
+      }
+      .invest-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px 16px;
+        margin-bottom: 10px;
+      }
+      .invest-item { display: flex; flex-direction: column; }
+      .invest-lbl {
+        font-size: 0.66rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 2px;
+      }
+      .invest-val { font-size: 0.84rem; font-weight: 600; color: #e2e8f0; }
+      .invest-rent { color: #4ade80 !important; }
+      .invest-verdict-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .invest-verdict {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+      }
+      .invest-note { font-size: 0.68rem; color: #475569; }
+      @media (max-width: 700px) {
+        .invest-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      /* ─── Map Section ────────────────────────────────────────────── */
+      .map-section {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .map-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .map-filter-btn {
+        background: #1a1e2a;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 5px 14px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .map-filter-btn:hover { background: #2a2f3d; color: #e2e8f0; }
+      .map-filter-btn.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+      #re-map {
+        width: 100%;
+        height: 440px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #1a1e2a;
+      }
+      .map-legend {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .map-legend-item { display: flex; align-items: center; gap: 6px; }
+      .map-dot {
+        width: 12px; height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      /* Leaflet popup overrides for dark theme */
+      .leaflet-popup-content-wrapper {
+        background: #1e2230 !important;
+        color: #e2e8f0 !important;
+        border: 1px solid #3b82f6 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important;
+      }
+      .leaflet-popup-tip { background: #1e2230 !important; }
+      .leaflet-popup-content { margin: 12px 16px !important; }
+      .map-popup-price { font-size: 1.1rem; font-weight: 700; color: #fbbf24; }
+      .map-popup-addr  { font-size: 0.82rem; color: #94a3b8; margin: 2px 0 6px; }
+      .map-popup-row   { font-size: 0.78rem; color: #cbd5e1; margin: 2px 0; }
+      .map-popup-verdict {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-top: 6px;
+      }
+      .map-popup-links { margin-top: 8px; display: flex; gap: 8px; }
+      .map-popup-links a {
+        font-size: 0.75rem;
+        padding: 3px 10px;
+        border-radius: 4px;
+        background: #2a3044;
+        color: #60a5fa;
+        text-decoration: none;
+      }
+      .map-popup-links a:hover { background: #3b82f6; color: #fff; }
+      /* Footer */
+      .footer-section {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 24px;
+      }
+      .footer-summary {
+        font-size: 0.88rem;
+        color: #94a3b8;
+        line-height: 1.75;
+        margin: 16px 0;
+        padding: 16px;
+        background: var(--bg3);
+        border-radius: 8px;
+        border-left: 3px solid var(--accent);
+      }
+      .sources {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 16px;
+        line-height: 1.8;
+      }
+    </style>
+    
+</head>
+<body>
+  
+    <div class="header">
+      <div>
+        <h1>RE Market Intelligence — Murrieta / Temecula / Menifee / Wildomar</h1>
+        <div class="header-meta">Southwest Riverside County · ZIP codes 92562, 92563, 92590, 92591, 92592, 92584, 92585, 92586, 92595</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div class="header-meta">Updated: 2026-03-21 03:08 UTC</div>
+        <div class="rate-badge">
+          30yr Fixed: <strong>6.22%</strong>
+          <span style="color:#9ca3af;margin-left:4px">→ Stable</span>
+        </div>
+      </div>
+    </div>
+    
+  <div class="container">
+    
+    <div class="kpi-row" style="grid-template-columns:repeat(6,1fr)">
+      <div class="kpi-card">
+        <div class="kpi-label">Murrieta Median Price</div>
+        <div class="kpi-value">$673,950</div>
+        <div class="kpi-sub"><span style="color:#4ade80">↑ 10.5% MoM</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Temecula Median Price</div>
+        <div class="kpi-value">$600,000</div>
+        <div class="kpi-sub"><span style="color:#ef4444">↓ 0.2% MoM</span></div>
+      </div>
+      <div class="kpi-card" style="border-color:#854d0e">
+        <div class="kpi-label" style="color:#f59e0b">🏢 Condos &amp; Mfg ≤ $450K</div>
+        <div class="kpi-value" style="color:#fbbf24">18</div>
+        <div class="kpi-sub" style="color:var(--muted)">condos/mfg ≤ $450K</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Days on Market</div>
+        <div class="kpi-value">41</div>
+        <div class="kpi-sub" style="color:var(--muted)">combined avg across all ZIPs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Alerts</div>
+        <div class="kpi-value" style="color:#ef4444">20</div>
+        <div class="kpi-sub" style="color:var(--muted)">6 high priority</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Market Regime</div>
+        <div class="kpi-value" style="color:#9ca3af;font-size:1.1rem">Neutral Market</div>
+        <div class="kpi-sub" style="color:var(--muted)">avg conviction: 65/100</div>
+      </div>
+    </div>
+    
+    
+    <script>
+function budgetFilter(zip, btn) {
+  document.querySelectorAll('.budget-tab').forEach(function(b) {
+    b.classList.remove('budget-tab-active');
+  });
+  btn.classList.add('budget-tab-active');
+  document.querySelectorAll('.budget-zip-section').forEach(function(sec) {
+    sec.style.display = (zip === 'all' || sec.dataset.zip === zip) ? '' : 'none';
+  });
+}
+</script>
+    <div class="budget-panel">
+      <div class="budget-header">
+        <div class="budget-title">
+          🏢 Budget Watch — Condos &amp; Manufactured Homes · $450,000 or Under
+        </div>
+        <span class="budget-count-badge">18 active listings</span>
+      </div>
+      <div class="budget-type-breakdown"><span class="budget-type-chip" style="background:#4a2c00;color:#fb923c">Manufactured: 11</span><span class="budget-type-chip" style="background:#3b1f5e;color:#c084fc">Condo: 7</span></div><div class="budget-tabs"><button class="budget-tab budget-tab-active" onclick="budgetFilter('all',this)">All ZIPs <span class="budget-tab-count">18</span></button><button class="budget-tab" onclick="budgetFilter('92562',this)">92562 · West <span class="budget-tab-count">1</span></button><button class="budget-tab" onclick="budgetFilter('92563',this)">92563 · East <span class="budget-tab-count">2</span></button><button class="budget-tab" onclick="budgetFilter('92590',this)">92590 · West <span class="budget-tab-count">0</span></button><button class="budget-tab" onclick="budgetFilter('92591',this)">92591 · Central <span class="budget-tab-count">2</span></button><button class="budget-tab" onclick="budgetFilter('92592',this)">92592 · Country <span class="budget-tab-count">4</span></button><button class="budget-tab" onclick="budgetFilter('92585',this)">92585 · North <span class="budget-tab-count">0</span></button><button class="budget-tab" onclick="budgetFilter('92584',this)">92584 · East <span class="budget-tab-count">0</span></button><button class="budget-tab" onclick="budgetFilter('92595',this)">92595 · Wildomar <span class="budget-tab-count">3</span></button><button class="budget-tab" onclick="budgetFilter('92586',this)">92586 · (Menifee) <span class="budget-tab-count">6</span></button></div>
+        <div class="budget-zip-section" data-zip="92562">
+          <div class="budget-zip-label">
+            92562 — Murrieta West &nbsp; <span style="background:#1a6b2a;color:#4ade80;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">STRONG BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              1 listing ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500001_zpid/" target="_blank" class="budget-card-addr">27569 Viridian St #1, Murrieta</a>
+                  <span class="budget-card-price">$406,800</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,198 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$81,360</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,165/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$492/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.8%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,140/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500001_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27569+Viridian+St+#1,+Murrieta,+92562" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+        <div class="budget-zip-section" data-zip="92563">
+          <div class="budget-zip-label">
+            92563 — Murrieta East &nbsp; <span style="background:#1f5c2a;color:#86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              2 listings ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500003_zpid/" target="_blank" class="budget-card-addr">29120 Calle Cisne, Murrieta</a>
+                  <span class="budget-card-price">$434,990</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,730 sqft
+                  <span class="budget-dom">1d on market</span>
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$86,998</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,315/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$526/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.4%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,348/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500003_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=29120+Calle+Cisne,+Murrieta,+92563" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500002_zpid/" target="_blank" class="budget-card-addr">28282 Socorro St #100, Murrieta</a>
+                  <span class="budget-card-price">$439,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,156 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$87,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,337/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$530/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.3%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,377/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500002_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=28282+Socorro+St+#100,+Murrieta,+92563" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+        <div class="budget-zip-section" data-zip="92590">
+          <div class="budget-zip-label">
+            92590 — Temecula West &nbsp; <span style="background:#1f5c2a;color:#86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              0 listings ≤ $450,000
+            </span>
+          </div>
+          <div class="budget-empty">No condos or manufactured homes ≤ $450,000 found — run Zillow API to refresh.</div>
+        </div>
+        <div class="budget-zip-section" data-zip="92591">
+          <div class="budget-zip-label">
+            92591 — Temecula Central &nbsp; <span style="background:#1f5c2a;color:#86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              2 listings ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500010_zpid/" target="_blank" class="budget-card-addr">31130 S General Kearny Rd #151, Temecula</a>
+                  <span class="budget-card-price">$169,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · —
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$33,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$899/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$204/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">12.2%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$391/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500010_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=31130+S+General+Kearny+Rd+#151,+Temecula,+92591" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500011_zpid/" target="_blank" class="budget-card-addr">31130 S General Kearny Rd Space 128, Temecula</a>
+                  <span class="budget-card-price">$289,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,344 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$57,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$1,538/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$349/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">7.2%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$492/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500011_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=31130+S+General+Kearny+Rd+Space+128,+Temecula,+92591" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+        <div class="budget-zip-section" data-zip="92592">
+          <div class="budget-zip-label">
+            92592 — Temecula Wine Country &nbsp; <span style="background:#1f5c2a;color:#86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              4 listings ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500012_zpid/" target="_blank" class="budget-card-addr">31277 David Ln, Temecula</a>
+                  <span class="budget-card-price">$365,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  1 bd · 1.0 ba · 864 sqft
+                  <span class="budget-dom">11d on market</span>
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$73,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$1,943/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$441/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,627/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.3%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,142/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500012_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=31277+David+Ln,+Temecula,+92592" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500013_zpid/" target="_blank" class="budget-card-addr">44660 La Paz Rd, Temecula</a>
+                  <span class="budget-card-price">$409,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,080 sqft
+                  <span class="budget-dom">4d on market</span>
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$81,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,177/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$494/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.7%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,157/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500013_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=44660+La+Paz+Rd,+Temecula,+92592" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500015_zpid/" target="_blank" class="budget-card-addr">32333 Park Pl, Temecula</a>
+                  <span class="budget-card-price">$430,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,440 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$86,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,289/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$520/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">4.8%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,531/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500015_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=32333+Park+Pl,+Temecula,+92592" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500014_zpid/" target="_blank" class="budget-card-addr">44671 La Paz Rd, Temecula</a>
+                  <span class="budget-card-price">$437,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,080 sqft
+                  <span class="budget-dom">1d on market</span>
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$87,400</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,326/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$528/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.4%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,363/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500014_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=44671+La+Paz+Rd,+Temecula,+92592" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+        <div class="budget-zip-section" data-zip="92585">
+          <div class="budget-zip-label">
+            92585 — Menifee North &nbsp; <span style="background:#1f5c2a;color:#86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">BUY WINDOW</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              0 listings ≤ $450,000
+            </span>
+          </div>
+          <div class="budget-empty">No condos or manufactured homes ≤ $450,000 found — run Zillow API to refresh.</div>
+        </div>
+        <div class="budget-zip-section" data-zip="92584">
+          <div class="budget-zip-label">
+            92584 — Menifee East &nbsp; <span style="background:#3a3a3a;color:#9ca3af;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">NEUTRAL</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              0 listings ≤ $450,000
+            </span>
+          </div>
+          <div class="budget-empty">No condos or manufactured homes ≤ $450,000 found — run Zillow API to refresh.</div>
+        </div>
+        <div class="budget-zip-section" data-zip="92595">
+          <div class="budget-zip-label">
+            92595 — Wildomar &nbsp; <span style="background:#3a3a3a;color:#9ca3af;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">NEUTRAL</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              3 listings ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500016_zpid/" target="_blank" class="budget-card-addr">33381 Barley Ln, Wildomar</a>
+                  <span class="budget-card-price">$399,900</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,440 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$79,980</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,128/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$483/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.2%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,309/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500016_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=33381+Barley+Ln,+Wildomar,+92595" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500018_zpid/" target="_blank" class="budget-card-addr">33410 Hidden Hollow Dr, Wildomar</a>
+                  <span class="budget-card-price">$425,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  3 bd · 2.0 ba · 1,248 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$85,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,262/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$514/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$2,050/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.8%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,182/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500018_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=33410+Hidden+Hollow+Dr,+Wildomar,+92595" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500017_zpid/" target="_blank" class="budget-card-addr">32802 Sheila Ln, Wildomar</a>
+                  <span class="budget-card-price">$430,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  3 bd · 2.0 ba · 1,440 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$86,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$2,289/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$520/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$2,050/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">5.7%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$1,219/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500017_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=32802+Sheila+Ln,+Wildomar,+92595" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+        <div class="budget-zip-section" data-zip="92586">
+          <div class="budget-zip-label">
+            92586 — Sun City (Menifee) &nbsp; <span style="background:#3a3a3a;color:#9ca3af;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700">NEUTRAL</span>
+            &nbsp;<span style="color:#94a3b8;font-weight:400;text-transform:none">
+              6 listings ≤ $450,000
+            </span>
+          </div>
+          
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500005_zpid/" target="_blank" class="budget-card-addr">27250 Murrieta Rd Space 390, Menifee</a>
+                  <span class="budget-card-price">$134,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,172 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$26,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$713/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$162/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">15.4%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$649/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500005_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27250+Murrieta+Rd+Space+390,+Menifee,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500006_zpid/" target="_blank" class="budget-card-addr">27701 Murrieta Rd #246, Menifee</a>
+                  <span class="budget-card-price">$135,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,344 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$27,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$719/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$163/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">15.3%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$642/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500006_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27701+Murrieta+Rd+#246,+Menifee,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500007_zpid/" target="_blank" class="budget-card-addr">27250 Murrieta Rd Space 2, Sun City</a>
+                  <span class="budget-card-price">$149,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  3 bd · 2.0 ba · 1,666 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$29,800</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$793/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$180/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$2,050/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">16.5%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$850/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500007_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27250+Murrieta+Rd+Space+2,+Sun+City,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500008_zpid/" target="_blank" class="budget-card-addr">27250 Murrieta Rd #339, Sun City</a>
+                  <span class="budget-card-price">$169,900</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  2 bd · 2.0 ba · 1,508 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$33,980</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$904/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$205/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,722/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">12.2%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$385/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500008_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27250+Murrieta+Rd+#339,+Sun+City,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500009_zpid/" target="_blank" class="budget-card-addr">27701 Murrieta Rd #106, Menifee</a>
+                  <span class="budget-card-price">$187,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#4a2c00;color:#fb923c">Manufactured</span>
+                  3 bd · 2.0 ba · 1,440 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$37,400</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$995/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$226/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$2,050/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">13.2%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#4ade80;font-size:0.95rem;font-weight:700">+$570/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#1a4731;color:#4ade80">CASH FLOW+</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500009_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=27701+Murrieta+Rd+#106,+Menifee,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+              <div class="budget-card">
+                <div class="budget-card-top">
+                  <a href="https://www.zillow.com/homes/500004_zpid/" target="_blank" class="budget-card-addr">25941 Lancaster Dr, Menifee</a>
+                  <span class="budget-card-price">$320,000</span>
+                </div>
+                <div class="budget-card-meta">
+                  <span class="budget-type-tag" style="background:#3b1f5e;color:#c084fc">Condo</span>
+                  2 bd · 2.0 ba · 1,408 sqft
+                  
+                </div>
+                
+                  <div class="invest-panel">
+                    <div class="invest-grid">
+                      <div class="invest-item">
+                        <span class="invest-lbl">Down Payment (20%)</span>
+                        <span class="invest-val">$64,000</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Monthly Mortgage</span>
+                        <span class="invest-val">$1,703/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Tax + Insurance</span>
+                        <span class="invest-val">$387/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Est. Market Rent</span>
+                        <span class="invest-val invest-rent">$1,953/mo</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Gross Rental Yield</span>
+                        <span class="invest-val">7.3%</span>
+                      </div>
+                      <div class="invest-item">
+                        <span class="invest-lbl">Net Cash Flow</span>
+                        <span class="invest-val" style="color:#ef4444;font-size:0.95rem;font-weight:700">-$501/mo</span>
+                      </div>
+                    </div>
+                    <div class="invest-verdict-row">
+                      <span class="invest-verdict" style="background:#4a1010;color:#ef4444">NEG. FLOW</span>
+                      <span class="invest-note">@ 7.00% rate · 20% down · 5% vacancy · 1% maintenance reserve</span>
+                    </div>
+                  </div>
+                <div style="padding:6px 14px 10px;display:flex;gap:8px;border-top:1px solid #2a2f3d"><a href="https://www.zillow.com/homes/500004_zpid/" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1e3a5f;color:#60a5fa;text-decoration:none">Zillow ↗</a><a href="https://maps.google.com/?q=25941+Lancaster+Dr,+Menifee,+92586" target="_blank" style="font-size:0.72rem;padding:3px 10px;border-radius:4px;background:#1a3a2a;color:#4ade80;text-decoration:none">📍 Google Maps ↗</a></div>
+              </div>
+        </div>
+    </div>
+    
+    
+    <div class="map-section">
+      <div class="section-title">📍 Area Map — Murrieta · Temecula · Menifee · Wildomar</div>
+      <div class="map-controls">
+        <button class="map-filter-btn active" id="mapbtn-all"       onclick="mapFilter('all')">All Areas</button>
+        <button class="map-filter-btn"         id="mapbtn-murrieta" onclick="mapFilter('Murrieta')">Murrieta (92562, 92563)</button>
+        <button class="map-filter-btn"         id="mapbtn-temecula" onclick="mapFilter('Temecula')">Temecula (92590–92592)</button>
+        <button class="map-filter-btn"         id="mapbtn-menifee"  onclick="mapFilter('Menifee')">Menifee (92584–92586)</button>
+        <button class="map-filter-btn"         id="mapbtn-wildomar" onclick="mapFilter('Wildomar')">Wildomar (92595)</button>
+        <button class="map-filter-btn"         id="mapbtn-listings" onclick="mapFilter('listings')">
+          💰 Budget Listings <span style="background:rgba(0,0,0,0.3);border-radius:8px;padding:0 5px;font-size:0.7rem">18</span>
+        </button>
+      </div>
+      <div id="re-map"></div>
+      <div class="map-legend">
+        <span class="map-legend-item"><span class="map-dot" style="background:#4ade80"></span>Strong Buy Window</span>
+        <span class="map-legend-item"><span class="map-dot" style="background:#86efac"></span>Buy Window</span>
+        <span class="map-legend-item"><span class="map-dot" style="background:#9ca3af"></span>Neutral</span>
+        <span class="map-legend-item"><span class="map-dot" style="background:#fb923c"></span>Watch</span>
+        <span class="map-legend-item"><span class="map-dot" style="background:#fbbf24"></span>💰 Budget Listing ≤ $450K</span>
+        <span style="color:#475569;margin-left:auto">Tiles © OpenStreetMap contributors</span>
+      </div>
+    </div>
+
+    <!-- Leaflet map library (OpenStreetMap — no API key required) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    (function() {
+      var zipData     = [{lat:33.5539,lng:-117.2302,zip:"92562",name:"Murrieta West",city:"Murrieta",signal:"STRONG BUY WINDOW",conv:81.25,price:"$648,000",dom:"23 days",color:"#4ade80"},{lat:33.5692,lng:-117.1745,zip:"92563",name:"Murrieta East",city:"Murrieta",signal:"BUY WINDOW",conv:68.43,price:"$699,900",dom:"15 days",color:"#86efac"},{lat:33.5235,lng:-117.1489,zip:"92590",name:"Temecula West",city:"Temecula",signal:"BUY WINDOW",conv:66.58,price:"$600,000",dom:"73 days",color:"#86efac"},{lat:33.4926,lng:-117.1353,zip:"92591",name:"Temecula Central",city:"Temecula",signal:"BUY WINDOW",conv:66.58,price:"$600,000",dom:"73 days",color:"#86efac"},{lat:33.4749,lng:-117.0627,zip:"92592",name:"Temecula Wine Country",city:"Temecula",signal:"BUY WINDOW",conv:66.58,price:"$600,000",dom:"73 days",color:"#86efac"},{lat:33.6902,lng:-117.1534,zip:"92584",name:"Menifee East",city:"Menifee",signal:"NEUTRAL",conv:58.96,price:"$545,000",dom:"28 days",color:"#9ca3af"},{lat:33.7326,lng:-117.1484,zip:"92585",name:"Menifee North",city:"Menifee",signal:"BUY WINDOW",conv:63.03,price:"$580,000",dom:"28 days",color:"#86efac"},{lat:33.7131,lng:-117.2003,zip:"92586",name:"Sun City (Menifee)",city:"Menifee",signal:"NEUTRAL",conv:55.42,price:"$480,000",dom:"28 days",color:"#9ca3af"},{lat:33.5987,lng:-117.277,zip:"92595",name:"Wildomar",city:"Wildomar",signal:"NEUTRAL",conv:56.09,price:"$520,000",dom:"28 days",color:"#9ca3af"}];
+      var lstData     = [{lat:33.55390,lng:-117.22520,zip:"92562",city:"Murrieta",price:"$406,800",addr:"27569 Viridian St #1, Murrieta",beds:"2 bd",baths:"2.0 ba",sqft:"1,198 sqft",type:"Condo",dom:"",cf:"-$1,140/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500001_zpid/",mapsUrl:"https://maps.google.com/?q=27569+Viridian+St+#1,+Murrieta,+92562"},{lat:33.56920,lng:-117.16950,zip:"92563",city:"Murrieta",price:"$434,990",addr:"29120 Calle Cisne, Murrieta",beds:"2 bd",baths:"2.0 ba",sqft:"1,730 sqft",type:"Condo",dom:"1d",cf:"-$1,348/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500003_zpid/",mapsUrl:"https://maps.google.com/?q=29120+Calle+Cisne,+Murrieta,+92563"},{lat:33.56920,lng:-117.17950,zip:"92563",city:"Murrieta",price:"$439,000",addr:"28282 Socorro St #100, Murrieta",beds:"2 bd",baths:"2.0 ba",sqft:"1,156 sqft",type:"Condo",dom:"",cf:"-$1,377/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500002_zpid/",mapsUrl:"https://maps.google.com/?q=28282+Socorro+St+#100,+Murrieta,+92563"},{lat:33.49260,lng:-117.13030,zip:"92591",city:"Temecula",price:"$169,000",addr:"31130 S General Kearny Rd #151, Temecula",beds:"2 bd",baths:"2.0 ba",sqft:"",type:"Manufactured",dom:"",cf:"+$391/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500010_zpid/",mapsUrl:"https://maps.google.com/?q=31130+S+General+Kearny+Rd+#151,+Temecula,+92591"},{lat:33.49260,lng:-117.14030,zip:"92591",city:"Temecula",price:"$289,000",addr:"31130 S General Kearny Rd Space 128, Temecula",beds:"2 bd",baths:"2.0 ba",sqft:"1,344 sqft",type:"Manufactured",dom:"",cf:"-$492/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500011_zpid/",mapsUrl:"https://maps.google.com/?q=31130+S+General+Kearny+Rd+Space+128,+Temecula,+92591"},{lat:33.47490,lng:-117.05770,zip:"92592",city:"Temecula",price:"$365,000",addr:"31277 David Ln, Temecula",beds:"1 bd",baths:"1.0 ba",sqft:"864 sqft",type:"Condo",dom:"11d",cf:"-$1,142/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500012_zpid/",mapsUrl:"https://maps.google.com/?q=31277+David+Ln,+Temecula,+92592"},{lat:33.47990,lng:-117.06270,zip:"92592",city:"Temecula",price:"$409,000",addr:"44660 La Paz Rd, Temecula",beds:"2 bd",baths:"2.0 ba",sqft:"1,080 sqft",type:"Condo",dom:"4d",cf:"-$1,157/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500013_zpid/",mapsUrl:"https://maps.google.com/?q=44660+La+Paz+Rd,+Temecula,+92592"},{lat:33.47490,lng:-117.06770,zip:"92592",city:"Temecula",price:"$430,000",addr:"32333 Park Pl, Temecula",beds:"2 bd",baths:"2.0 ba",sqft:"1,440 sqft",type:"Manufactured",dom:"",cf:"-$1,531/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500015_zpid/",mapsUrl:"https://maps.google.com/?q=32333+Park+Pl,+Temecula,+92592"},{lat:33.46990,lng:-117.06270,zip:"92592",city:"Temecula",price:"$437,000",addr:"44671 La Paz Rd, Temecula",beds:"2 bd",baths:"2.0 ba",sqft:"1,080 sqft",type:"Condo",dom:"1d",cf:"-$1,363/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500014_zpid/",mapsUrl:"https://maps.google.com/?q=44671+La+Paz+Rd,+Temecula,+92592"},{lat:33.71310,lng:-117.19530,zip:"92586",city:"Menifee",price:"$134,000",addr:"27250 Murrieta Rd Space 390, Menifee",beds:"2 bd",baths:"2.0 ba",sqft:"1,172 sqft",type:"Manufactured",dom:"",cf:"+$649/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500005_zpid/",mapsUrl:"https://maps.google.com/?q=27250+Murrieta+Rd+Space+390,+Menifee,+92586"},{lat:33.71743,lng:-117.19780,zip:"92586",city:"Menifee",price:"$135,000",addr:"27701 Murrieta Rd #246, Menifee",beds:"2 bd",baths:"2.0 ba",sqft:"1,344 sqft",type:"Manufactured",dom:"",cf:"+$642/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500006_zpid/",mapsUrl:"https://maps.google.com/?q=27701+Murrieta+Rd+#246,+Menifee,+92586"},{lat:33.71743,lng:-117.20280,zip:"92586",city:"Menifee",price:"$149,000",addr:"27250 Murrieta Rd Space 2, Sun City",beds:"3 bd",baths:"2.0 ba",sqft:"1,666 sqft",type:"Manufactured",dom:"",cf:"+$850/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500007_zpid/",mapsUrl:"https://maps.google.com/?q=27250+Murrieta+Rd+Space+2,+Sun+City,+92586"},{lat:33.71310,lng:-117.20530,zip:"92586",city:"Menifee",price:"$169,900",addr:"27250 Murrieta Rd #339, Sun City",beds:"2 bd",baths:"2.0 ba",sqft:"1,508 sqft",type:"Manufactured",dom:"",cf:"+$385/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500008_zpid/",mapsUrl:"https://maps.google.com/?q=27250+Murrieta+Rd+#339,+Sun+City,+92586"},{lat:33.70877,lng:-117.20280,zip:"92586",city:"Menifee",price:"$187,000",addr:"27701 Murrieta Rd #106, Menifee",beds:"3 bd",baths:"2.0 ba",sqft:"1,440 sqft",type:"Manufactured",dom:"",cf:"+$570/mo cash flow",verdict:"CASH FLOW+",vcolor:"#4ade80",vbg:"#1a4731",zillowUrl:"https://www.zillow.com/homes/500009_zpid/",mapsUrl:"https://maps.google.com/?q=27701+Murrieta+Rd+#106,+Menifee,+92586"},{lat:33.70877,lng:-117.19780,zip:"92586",city:"Menifee",price:"$320,000",addr:"25941 Lancaster Dr, Menifee",beds:"2 bd",baths:"2.0 ba",sqft:"1,408 sqft",type:"Condo",dom:"",cf:"-$501/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500004_zpid/",mapsUrl:"https://maps.google.com/?q=25941+Lancaster+Dr,+Menifee,+92586"},{lat:33.59870,lng:-117.27200,zip:"92595",city:"Wildomar",price:"$399,900",addr:"33381 Barley Ln, Wildomar",beds:"2 bd",baths:"2.0 ba",sqft:"1,440 sqft",type:"Manufactured",dom:"",cf:"-$1,309/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500016_zpid/",mapsUrl:"https://maps.google.com/?q=33381+Barley+Ln,+Wildomar,+92595"},{lat:33.60303,lng:-117.27950,zip:"92595",city:"Wildomar",price:"$425,000",addr:"33410 Hidden Hollow Dr, Wildomar",beds:"3 bd",baths:"2.0 ba",sqft:"1,248 sqft",type:"Manufactured",dom:"",cf:"-$1,182/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500018_zpid/",mapsUrl:"https://maps.google.com/?q=33410+Hidden+Hollow+Dr,+Wildomar,+92595"},{lat:33.59437,lng:-117.27950,zip:"92595",city:"Wildomar",price:"$430,000",addr:"32802 Sheila Ln, Wildomar",beds:"3 bd",baths:"2.0 ba",sqft:"1,440 sqft",type:"Manufactured",dom:"",cf:"-$1,219/mo cash flow",verdict:"NEG. FLOW",vcolor:"#ef4444",vbg:"#4a1010",zillowUrl:"https://www.zillow.com/homes/500017_zpid/",mapsUrl:"https://maps.google.com/?q=32802+Sheila+Ln,+Wildomar,+92595"}];
+      var zipLayers   = [];
+      var lstLayers   = [];
+      var currentFilter = 'all';
+
+      // Init map centred between Murrieta and Temecula
+      var map = L.map('re-map', {zoomControl:true}).setView([33.530, -117.175], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      // ── ZIP area markers ──────────────────────────────────────────────────
+      function makeZipIcon(color) {
+        return L.divIcon({
+          className: '',
+          html: '<div style="width:20px;height:20px;border-radius:50%;background:' + color +
+                ';border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.6)"></div>',
+          iconSize: [20,20], iconAnchor: [10,10]
+        });
+      }
+
+      zipData.forEach(function(z) {
+        var popup = '<div style="min-width:180px">' +
+          '<div style="font-weight:700;font-size:1rem;color:#fff">' + z.name + '</div>' +
+          '<div style="font-size:0.75rem;color:#94a3b8;margin:2px 0 8px">ZIP ' + z.zip + ' · ' + z.city + '</div>' +
+          '<div class="map-popup-row">📊 Signal: <strong style="color:' + z.color + '">' + z.signal + '</strong></div>' +
+          '<div class="map-popup-row">💯 Conviction: ' + z.conv + '/100</div>' +
+          '<div class="map-popup-row">💵 Median Price: ' + z.price + '</div>' +
+          '<div class="map-popup-row">📅 Days on Market: ' + z.dom + '</div>' +
+          '</div>';
+        var marker = L.marker([z.lat, z.lng], {icon: makeZipIcon(z.color), zIndexOffset: 100})
+          .bindPopup(popup, {maxWidth:240});
+        marker._city = z.city;
+        marker._type = 'zip';
+        zipLayers.push(marker);
+        marker.addTo(map);
+      });
+
+      // ── Budget listing markers ────────────────────────────────────────────
+      function makeListingIcon() {
+        return L.divIcon({
+          className: '',
+          html: '<div style="background:#fbbf24;color:#000;font-size:10px;font-weight:700;' +
+                'padding:3px 5px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.7);' +
+                'border:2px solid #fff">💰</div>',
+          iconSize: [28,22], iconAnchor: [14,11]
+        });
+      }
+
+      lstData.forEach(function(l) {
+        var verdictHtml = l.verdict
+          ? '<span class="map-popup-verdict" style="background:' + l.vbg + ';color:' + l.vcolor + '">' + l.verdict + '</span>'
+          : '';
+        var linksHtml = '<div class="map-popup-links">' +
+          (l.zillowUrl ? '<a href="' + l.zillowUrl + '" target="_blank">Zillow ↗</a>' : '') +
+          '<a href="' + l.mapsUrl + '" target="_blank">Google Maps ↗</a>' +
+          '</div>';
+        var popup = '<div style="min-width:210px">' +
+          '<div class="map-popup-price">' + l.price + '</div>' +
+          '<div class="map-popup-addr">' + l.addr + '</div>' +
+          '<div class="map-popup-row">' + l.type + ' · ' + l.beds + ' · ' + l.baths +
+            (l.sqft ? ' · ' + l.sqft : '') +
+            (l.dom  ? ' · ' + l.dom + ' on mkt' : '') + '</div>' +
+          (l.cf ? '<div class="map-popup-row" style="margin-top:4px">' + l.cf + '</div>' : '') +
+          verdictHtml + linksHtml +
+          '</div>';
+        var marker = L.marker([l.lat, l.lng], {icon: makeListingIcon(), zIndexOffset: 500})
+          .bindPopup(popup, {maxWidth:260});
+        marker._city = l.city;
+        marker._type = 'listing';
+        lstLayers.push(marker);
+        marker.addTo(map);
+      });
+
+      // ── Filter function ───────────────────────────────────────────────────
+      window.mapFilter = function(filter) {
+        currentFilter = filter;
+        document.querySelectorAll('.map-filter-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        document.getElementById('mapbtn-' + (filter==='all'?'all':filter==='Murrieta'?'murrieta':filter==='Temecula'?'temecula':'listings')).classList.add('active');
+
+        var allLayers = zipLayers.concat(lstLayers);
+        allLayers.forEach(function(m) {
+          var show = false;
+          if (filter === 'all') {
+            show = true;
+          } else if (filter === 'listings') {
+            show = m._type === 'listing';
+          } else {
+            show = m._city === filter;
+          }
+          if (show) { if (!map.hasLayer(m)) map.addLayer(m); }
+          else      { if (map.hasLayer(m))  map.removeLayer(m); }
+        });
+
+        // Re-fit bounds to visible markers
+        var visible = allLayers.filter(function(m) { return map.hasLayer(m); });
+        if (visible.length) {
+          var group = L.featureGroup(visible);
+          map.fitBounds(group.getBounds().pad(0.15));
+        }
+      };
+    })();
+    </script>
+    
+    
+    <div class="alerts-panel">
+      <div class="section-title">
+        Watchlist Alerts &nbsp;
+        <span style="font-size:0.8rem;font-weight:400;color:var(--muted)">20 total — <span style='color:#ef4444'>6 high</span> · <span style='color:#f59e0b'>9 med</span> · <span style='color:#22c55e'>5 low</span></span>
+      </div>
+      
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92562 · Murrieta West &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">1 active listing at or under $450K in Murrieta West. Cheapest: $406,800 (2bd/2.0ba · 1,198 sqft) — STRONG BUY WINDOW market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92563 · Murrieta East &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">2 active listings at or under $450K in Murrieta East. Cheapest: $434,990 (2bd/2.0ba · 1,730 sqft) — BUY WINDOW market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92586 · Sun City (Menifee) &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">6 active listings at or under $450K in Sun City (Menifee). Cheapest: $134,000 (2bd/2.0ba · 1,172 sqft) — NEUTRAL market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92591 · Temecula Central &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">2 active listings at or under $450K in Temecula Central. Cheapest: $169,000 (2bd/2.0ba) — BUY WINDOW market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92592 · Temecula Wine Country &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">4 active listings at or under $450K in Temecula Wine Country. Cheapest: $365,000 (1bd/1.0ba · 864 sqft) — BUY WINDOW market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#ef4444"></div>
+              <div>
+                <div class="alert-meta">🔴 <span class="alert-type" style="color:#ef4444">HIGH</span> &nbsp;·&nbsp; 92595 · Wildomar &nbsp;·&nbsp; BUDGET HOME AVAILABLE</div>
+                <div class="alert-msg">3 active listings at or under $450K in Wildomar. Cheapest: $399,900 (2bd/2.0ba · 1,440 sqft) — NEUTRAL market signal.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; ALL · Market-Wide &nbsp;·&nbsp; RATE IMPACT</div>
+                <div class="alert-msg">30-year fixed rate is 7.00% — affordability constraints limiting buyer pool across all ZIPs.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92563 · Murrieta East &nbsp;·&nbsp; LARGE MOVE FORECAST</div>
+                <div class="alert-msg">Prophet model forecasts a 9.7% price decline over the next 90 days.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92584 · Menifee East &nbsp;·&nbsp; LARGE MOVE FORECAST</div>
+                <div class="alert-msg">Prophet model forecasts a 8.2% price increase over the next 90 days.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92585 · Menifee North &nbsp;·&nbsp; LARGE MOVE FORECAST</div>
+                <div class="alert-msg">Prophet model forecasts a 5.5% price increase over the next 90 days.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92586 · Sun City (Menifee) &nbsp;·&nbsp; LARGE MOVE FORECAST</div>
+                <div class="alert-msg">Prophet model forecasts a 16.4% price increase over the next 90 days.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92590 · Temecula West &nbsp;·&nbsp; DOM EXPANDING</div>
+                <div class="alert-msg">Days on market is 73 days (>30) and trending higher — buyer demand softening.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92591 · Temecula Central &nbsp;·&nbsp; DOM EXPANDING</div>
+                <div class="alert-msg">Days on market is 73 days (>30) and trending higher — buyer demand softening.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92592 · Temecula Wine Country &nbsp;·&nbsp; DOM EXPANDING</div>
+                <div class="alert-msg">Days on market is 73 days (>30) and trending higher — buyer demand softening.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f59e0b"></div>
+              <div>
+                <div class="alert-meta">🟡 <span class="alert-type" style="color:#f59e0b">MED</span> &nbsp;·&nbsp; 92595 · Wildomar &nbsp;·&nbsp; LARGE MOVE FORECAST</div>
+                <div class="alert-msg">Prophet model forecasts a 11.0% price increase over the next 90 days.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#22c55e"></div>
+              <div>
+                <div class="alert-meta">🟢 <span class="alert-type" style="color:#22c55e">LOW</span> &nbsp;·&nbsp; 92562 · Murrieta West &nbsp;·&nbsp; MARKET HEATING</div>
+                <div class="alert-msg">Sale-to-list ratio at 100.0% (≥100%) with tightening DOM — sellers gaining leverage.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#22c55e"></div>
+              <div>
+                <div class="alert-meta">🟢 <span class="alert-type" style="color:#22c55e">LOW</span> &nbsp;·&nbsp; 92584 · Menifee East &nbsp;·&nbsp; BUY WINDOW OPENING</div>
+                <div class="alert-msg">High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#22c55e"></div>
+              <div>
+                <div class="alert-meta">🟢 <span class="alert-type" style="color:#22c55e">LOW</span> &nbsp;·&nbsp; 92585 · Menifee North &nbsp;·&nbsp; BUY WINDOW OPENING</div>
+                <div class="alert-msg">High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#22c55e"></div>
+              <div>
+                <div class="alert-meta">🟢 <span class="alert-type" style="color:#22c55e">LOW</span> &nbsp;·&nbsp; 92586 · Sun City (Menifee) &nbsp;·&nbsp; BUY WINDOW OPENING</div>
+                <div class="alert-msg">High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.</div>
+              </div>
+            </div>
+
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#22c55e"></div>
+              <div>
+                <div class="alert-meta">🟢 <span class="alert-type" style="color:#22c55e">LOW</span> &nbsp;·&nbsp; 92595 · Wildomar &nbsp;·&nbsp; BUY WINDOW OPENING</div>
+                <div class="alert-msg">High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.</div>
+              </div>
+            </div>
+    </div>
+    
+    
+    <div class="signal-table-wrap">
+      <div style="padding:16px 20px 0">
+        <div class="section-title">Ranked Market Signal Table</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ZIP</th>
+            <th>Area</th>
+            <th>Signal</th>
+            <th>Position</th>
+            <th>Conviction</th>
+            <th>Median Price</th>
+            <th>DOM</th>
+            <th>Price Cuts</th>
+            <th>Inventory</th>
+            <th>Forecast 90d</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td style="font-weight:700;color:#fff">92562</td>
+          <td style="color:var(--muted)">Murrieta West</td>
+          <td><span style="background:#1a6b2a;color:#4ade80;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">STRONG BUY WINDOW</span></td>
+          <td><span style="background:#1a6b2a;color:#4ade80;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Strong Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:81.25%;height:100%;background:#4ade80;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#4ade80">81</span>
+        </div></td>
+          <td>$648,000 <span style="color:#4ade80;font-size:0.75rem">↑6.2%</span></td>
+          <td>23 <span style="color:#4ade80">↓</span></td>
+          <td>N/A</td>
+          <td>298</td>
+          <td>$637,382 <span style="color:#ef4444;font-size:0.75rem">↓1.6%</span></td>
+          <td style="color:var(--muted)">↓</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92563</td>
+          <td style="color:var(--muted)">Murrieta East</td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span></td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:68.43%;height:100%;background:#4ade80;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#4ade80">68</span>
+        </div></td>
+          <td>$699,900 <span style="color:#4ade80;font-size:0.75rem">↑14.7%</span></td>
+          <td>15 <span style="color:#4ade80">↓</span></td>
+          <td>N/A</td>
+          <td>188</td>
+          <td>$631,878 <span style="color:#ef4444;font-size:0.75rem">↓9.7%</span></td>
+          <td style="color:var(--muted)">↓</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92590</td>
+          <td style="color:var(--muted)">Temecula West</td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span></td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#4ade80">67</span>
+        </div></td>
+          <td>$600,000 <span style="color:#ef4444;font-size:0.75rem">↓0.2%</span></td>
+          <td>73 <span style="color:#f59e0b">↑</span></td>
+          <td>23.9%</td>
+          <td>7,942</td>
+          <td>$625,133 <span style="color:#4ade80;font-size:0.75rem">↑4.2%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92591</td>
+          <td style="color:var(--muted)">Temecula Central</td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span></td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#4ade80">67</span>
+        </div></td>
+          <td>$600,000 <span style="color:#ef4444;font-size:0.75rem">↓0.2%</span></td>
+          <td>73 <span style="color:#f59e0b">↑</span></td>
+          <td>23.9%</td>
+          <td>7,942</td>
+          <td>$625,133 <span style="color:#4ade80;font-size:0.75rem">↑4.2%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92592</td>
+          <td style="color:var(--muted)">Temecula Wine Country</td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span></td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#4ade80">67</span>
+        </div></td>
+          <td>$600,000 <span style="color:#ef4444;font-size:0.75rem">↓0.2%</span></td>
+          <td>73 <span style="color:#f59e0b">↑</span></td>
+          <td>23.9%</td>
+          <td>7,942</td>
+          <td>$625,133 <span style="color:#4ade80;font-size:0.75rem">↑4.2%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92585</td>
+          <td style="color:var(--muted)">Menifee North</td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span></td>
+          <td><span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Add</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:63.03%;height:100%;background:#f59e0b;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#f59e0b">63</span>
+        </div></td>
+          <td>$580,000 <span style="color:#ef4444;font-size:0.75rem">↓3.3%</span></td>
+          <td>28 <span style="color:#4ade80">↓</span></td>
+          <td>12.0%</td>
+          <td>35</td>
+          <td>$611,942 <span style="color:#4ade80;font-size:0.75rem">↑5.5%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92584</td>
+          <td style="color:var(--muted)">Menifee East</td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span></td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Hold</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:58.96%;height:100%;background:#f59e0b;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#f59e0b">59</span>
+        </div></td>
+          <td>$545,000 <span style="color:#ef4444;font-size:0.75rem">↓9.2%</span></td>
+          <td>28 <span style="color:#4ade80">↓</span></td>
+          <td>12.0%</td>
+          <td>35</td>
+          <td>$589,676 <span style="color:#4ade80;font-size:0.75rem">↑8.2%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92595</td>
+          <td style="color:var(--muted)">Wildomar</td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span></td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Hold</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:56.09%;height:100%;background:#f59e0b;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#f59e0b">56</span>
+        </div></td>
+          <td>$520,000 <span style="color:#ef4444;font-size:0.75rem">↓13.3%</span></td>
+          <td>28 <span style="color:#4ade80">↓</span></td>
+          <td>12.0%</td>
+          <td>35</td>
+          <td>$577,291 <span style="color:#4ade80;font-size:0.75rem">↑11.0%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#fff">92586</td>
+          <td style="color:var(--muted)">Sun City (Menifee)</td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span></td>
+          <td><span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">Hold</span></td>
+          <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="width:60px;height:6px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+            <div style="width:55.42%;height:100%;background:#f59e0b;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:600;color:#f59e0b">55</span>
+        </div></td>
+          <td>$480,000 <span style="color:#ef4444;font-size:0.75rem">↓20.0%</span></td>
+          <td>28 <span style="color:#4ade80">↓</span></td>
+          <td>12.0%</td>
+          <td>35</td>
+          <td>$558,962 <span style="color:#4ade80;font-size:0.75rem">↑16.4%</span></td>
+          <td style="color:var(--muted)">↑</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div style="margin-bottom:24px">
+      
+    <div class="section-title">Neighborhood Cards</div>
+    <div class="cards-grid">
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Murrieta West</div>
+              <div class="nb-card-zip">ZIP 92562</div>
+            </div>
+            <span style="background:#1a6b2a;color:#4ade80;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">STRONG BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:81.25%;height:100%;background:#4ade80;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#4ade80;white-space:nowrap">81/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$648,000 <span style="color:#4ade80">↑ 6.2%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">23 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#4ade80">100.0%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">298</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">N/A</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$637,382 <span style="color:#ef4444">(↓ -1.6%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$627,112 – $648,023</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Murrieta East</div>
+              <div class="nb-card-zip">ZIP 92563</div>
+            </div>
+            <span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:68.43%;height:100%;background:#4ade80;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#4ade80;white-space:nowrap">68/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$699,900 <span style="color:#4ade80">↑ 14.7%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">15 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#ef4444">N/A</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">188</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">N/A</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$631,878 <span style="color:#ef4444">(↓ -9.7%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$620,923 – $642,196</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Temecula West</div>
+              <div class="nb-card-zip">ZIP 92590</div>
+            </div>
+            <span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#4ade80;white-space:nowrap">67/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$600,000 <span style="color:#ef4444">↓ 0.2%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#f59e0b">73 ↑</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">98.4%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">7,942</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">23.9%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$625,133 <span style="color:#4ade80">(↑ +4.2%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$612,907 – $635,731</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Temecula Central</div>
+              <div class="nb-card-zip">ZIP 92591</div>
+            </div>
+            <span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#4ade80;white-space:nowrap">67/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$600,000 <span style="color:#ef4444">↓ 0.2%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#f59e0b">73 ↑</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">98.4%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">7,942</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">23.9%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$625,133 <span style="color:#4ade80">(↑ +4.2%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$614,297 – $635,983</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Temecula Wine Country</div>
+              <div class="nb-card-zip">ZIP 92592</div>
+            </div>
+            <span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:66.58%;height:100%;background:#4ade80;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#4ade80;white-space:nowrap">67/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$600,000 <span style="color:#ef4444">↓ 0.2%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#f59e0b">73 ↑</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">98.4%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">7,942</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">23.9%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$625,133 <span style="color:#4ade80">(↑ +4.2%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$613,998 – $636,781</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Menifee North</div>
+              <div class="nb-card-zip">ZIP 92585</div>
+            </div>
+            <span style="background:#1f5c2a;color:#86efac;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">BUY WINDOW</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:63.03%;height:100%;background:#f59e0b;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#f59e0b;white-space:nowrap">63/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$580,000 <span style="color:#ef4444">↓ 3.3%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">28 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">99.5%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">35</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">12.0%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$611,942 <span style="color:#4ade80">(↑ +5.5%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$599,525 – $624,229</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Menifee East</div>
+              <div class="nb-card-zip">ZIP 92584</div>
+            </div>
+            <span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:58.96%;height:100%;background:#f59e0b;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#f59e0b;white-space:nowrap">59/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$545,000 <span style="color:#ef4444">↓ 9.2%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">28 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">99.5%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">35</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">12.0%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$589,676 <span style="color:#4ade80">(↑ +8.2%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$568,834 – $610,364</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Wildomar</div>
+              <div class="nb-card-zip">ZIP 92595</div>
+            </div>
+            <span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:56.09%;height:100%;background:#f59e0b;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#f59e0b;white-space:nowrap">56/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$520,000 <span style="color:#ef4444">↓ 13.3%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">28 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">99.5%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">35</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">12.0%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$577,291 <span style="color:#4ade80">(↑ +11.0%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$548,875 – $601,899</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card-header">
+            <div>
+              <div class="nb-card-title">Sun City (Menifee)</div>
+              <div class="nb-card-zip">ZIP 92586</div>
+            </div>
+            <span style="background:#3a3a3a;color:#9ca3af;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;white-space:nowrap">NEUTRAL</span>
+          </div>
+          <div style="margin:4px 0 8px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <div style="width:100%;height:5px;background:#2a2f3d;border-radius:3px;overflow:hidden">
+                <div style="width:55.42%;height:100%;background:#f59e0b;border-radius:3px"></div>
+              </div>
+              <span style="font-size:0.78rem;color:#f59e0b;white-space:nowrap">55/100</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted)">conviction score</div>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Median Sale Price</span>
+            <span class="nb-value">$480,000 <span style="color:#ef4444">↓ 20.0%</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Days on Market</span>
+            <span class="nb-value" style="color:#4ade80">28 ↓</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Sale-to-List Ratio</span>
+            <span class="nb-value" style="color:#f59e0b">99.5%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Active Inventory</span>
+            <span class="nb-value">35</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Price Cuts</span>
+            <span class="nb-value">12.0%</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">90-Day Forecast</span>
+            <span class="nb-value">$558,962 <span style="color:#4ade80">(↑ +16.4%)</span></span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">Forecast Range</span>
+            <span class="nb-value" style="color:var(--muted);font-size:0.8rem">$518,864 – $598,008</span>
+          </div>
+          <div class="nb-metric-row">
+            <span class="nb-label">30yr Rate</span>
+            <span class="nb-value" style="color:var(--muted)">7.00%</span>
+          </div>
+          <div class="nb-commentary">Market data for this area is being monitored. Set ANTHROPIC_API_KEY to enable AI-powered commentary. Check signals and metrics in the table above for current conditions.</div>
+        </div></div>
+    
+    </div>
+    
+    <div class="forecast-section">
+      <div class="section-title">Prophet Forecast Charts — 90-Day Price Outlook</div>
+      
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92562 — Murrieta West</div>
+            <div style="font-size:0.82rem;color:#ef4444">
+              ↓ -1.6% in 90 days &nbsp;|&nbsp;
+              Range: $627,112 – $648,023
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92562" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,37 370,37 370,70 30,70"
+            fill="url(#bandGrad_92562)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,37 143,79 256,20 370,54"
+            fill="none" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="37" r="4" fill="#ef4444" opacity="0.8"/>
+          <circle cx="143" cy="79" r="3" fill="#ef4444" opacity="0.6"/>
+          <circle cx="256" cy="20" r="3" fill="#ef4444" opacity="0.6"/>
+          <circle cx="370" cy="54" r="4" fill="#ef4444"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="29" font-size="9" fill="#94a3b8" text-anchor="middle">$648,000</text>
+          <text x="370" y="46" font-size="9" fill="#ef4444" text-anchor="middle">$637,382</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92563 — Murrieta East</div>
+            <div style="font-size:0.82rem;color:#ef4444">
+              ↓ -9.7% in 90 days &nbsp;|&nbsp;
+              Range: $620,923 – $642,196
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92563" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,78 370,78 370,100 30,100"
+            fill="url(#bandGrad_92563)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,20 143,116 256,72 370,88"
+            fill="none" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="20" r="4" fill="#ef4444" opacity="0.8"/>
+          <circle cx="143" cy="116" r="3" fill="#ef4444" opacity="0.6"/>
+          <circle cx="256" cy="72" r="3" fill="#ef4444" opacity="0.6"/>
+          <circle cx="370" cy="88" r="4" fill="#ef4444"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="12" font-size="9" fill="#94a3b8" text-anchor="middle">$699,900</text>
+          <text x="370" y="80" font-size="9" fill="#ef4444" text-anchor="middle">$631,878</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92584 — Menifee East</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +8.2% in 90 days &nbsp;|&nbsp;
+              Range: $568,834 – $610,364
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92584" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,53 30,53"
+            fill="url(#bandGrad_92584)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,73 143,39 256,39 370,36"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="73" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="39" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="39" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="36" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="65" font-size="9" fill="#94a3b8" text-anchor="middle">$545,000</text>
+          <text x="370" y="28" font-size="9" fill="#4ade80" text-anchor="middle">$589,676</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92585 — Menifee North</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +5.5% in 90 days &nbsp;|&nbsp;
+              Range: $599,525 – $624,229
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92585" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,45 30,45"
+            fill="url(#bandGrad_92585)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,64 143,32 256,33 370,32"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="64" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="32" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="33" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="32" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="56" font-size="9" fill="#94a3b8" text-anchor="middle">$580,000</text>
+          <text x="370" y="24" font-size="9" fill="#4ade80" text-anchor="middle">$611,942</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92586 — Sun City (Menifee)</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +16.4% in 90 days &nbsp;|&nbsp;
+              Range: $518,864 – $598,008
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92586" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,63 30,63"
+            fill="url(#bandGrad_92586)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,84 143,45 256,44 370,41"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="84" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="45" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="44" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="41" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="76" font-size="9" fill="#94a3b8" text-anchor="middle">$480,000</text>
+          <text x="370" y="33" font-size="9" fill="#4ade80" text-anchor="middle">$558,962</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92590 — Temecula West</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +4.2% in 90 days &nbsp;|&nbsp;
+              Range: $612,907 – $635,731
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92590" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,45 30,45"
+            fill="url(#bandGrad_92590)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,59 143,42 256,38 370,31"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="59" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="42" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="38" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="31" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="51" font-size="9" fill="#94a3b8" text-anchor="middle">$600,000</text>
+          <text x="370" y="23" font-size="9" fill="#4ade80" text-anchor="middle">$625,133</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92591 — Temecula Central</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +4.2% in 90 days &nbsp;|&nbsp;
+              Range: $614,297 – $635,983
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92591" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,44 30,44"
+            fill="url(#bandGrad_92591)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,59 143,42 256,39 370,32"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="59" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="42" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="39" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="32" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="51" font-size="9" fill="#94a3b8" text-anchor="middle">$600,000</text>
+          <text x="370" y="24" font-size="9" fill="#4ade80" text-anchor="middle">$625,133</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92592 — Temecula Wine Country</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +4.2% in 90 days &nbsp;|&nbsp;
+              Range: $613,998 – $636,781
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92592" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,45 30,45"
+            fill="url(#bandGrad_92592)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,60 143,43 256,39 370,32"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="60" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="43" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="39" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="32" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="52" font-size="9" fill="#94a3b8" text-anchor="middle">$600,000</text>
+          <text x="370" y="24" font-size="9" fill="#4ade80" text-anchor="middle">$625,133</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+        <div class="forecast-zip-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <div class="forecast-zip-title">92595 — Wildomar</div>
+            <div style="font-size:0.82rem;color:#4ade80">
+              ↑ +11.0% in 90 days &nbsp;|&nbsp;
+              Range: $548,875 – $601,899
+            </div>
+          </div>
+          <div style="padding:8px 0">
+        <svg width="100%" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet"
+             style="overflow:visible;max-width:500px">
+          <defs>
+            <linearGradient id="bandGrad_92595" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Confidence band -->
+          <polygon
+            points="30,20 370,20 370,57 30,57"
+            fill="url(#bandGrad_92595)" stroke="none"/>
+          <!-- Grid lines -->
+          <line x1="30" y1="10" x2="30" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <line x1="143" y1="10" x2="143" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="256" y1="10" x2="256" y2="100" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="370" y1="10" x2="370" y2="100" stroke="#2a2f3d" stroke-width="1"/>
+          <!-- Forecast line -->
+          <polyline
+            points="30,77 143,41 256,41 370,37"
+            fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Data points -->
+          <circle cx="30" cy="77" r="4" fill="#4ade80" opacity="0.8"/>
+          <circle cx="143" cy="41" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="256" cy="41" r="3" fill="#4ade80" opacity="0.6"/>
+          <circle cx="370" cy="37" r="4" fill="#4ade80"/>
+          <!-- Labels -->
+          <text x="30" y="114" font-size="9" fill="#64748b" text-anchor="middle">Now</text>
+          <text x="143" y="114" font-size="9" fill="#64748b" text-anchor="middle">30d</text>
+          <text x="256" y="114" font-size="9" fill="#64748b" text-anchor="middle">60d</text>
+          <text x="370" y="114" font-size="9" fill="#64748b" text-anchor="middle">90d</text>
+          <!-- Price labels -->
+          <text x="30" y="69" font-size="9" fill="#94a3b8" text-anchor="middle">$520,000</text>
+          <text x="370" y="29" font-size="9" fill="#4ade80" text-anchor="middle">$577,291</text>
+        </svg></div>
+          <div class="fc-note">Confidence band = 80% prediction interval. Based on ? weekly observations.</div>
+        </div>
+    </div>
+    
+    
+    <div class="comparison-table">
+      <div style="padding:16px 20px 0">
+        <div class="section-title">Sector Summary — Murrieta vs Temecula vs Menifee &amp; Wildomar</div>
+      </div>
+      <table style="min-width:auto">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th style="text-align:right">Murrieta<br><span style="font-weight:400;font-size:0.7rem">(92562, 92563)</span></th>
+            <th style="text-align:right">Temecula<br><span style="font-weight:400;font-size:0.7rem">(92590, 92591, 92592)</span></th>
+            <th style="text-align:right">Menifee &amp; Wildomar<br><span style="font-weight:400;font-size:0.7rem">(92584, 92585, 92586, 92595)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="color:var(--muted)">Avg Conviction Score</td>
+          <td style="text-align:right;color:#4ade80;font-weight:600">74.8/100</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">66.6/100</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">58.4/100</td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">Avg Median Price</td>
+          <td style="text-align:right">$673,950</td>
+          <td style="text-align:right">$600,000</td>
+          <td style="text-align:right">$531,250</td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">Avg Days on Market</td>
+          <td style="text-align:right;color:#4ade80;font-weight:600">19.0 days</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">73.0 days</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">28.0 days</td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">Buy Signals</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">2</td>
+          <td style="text-align:right;color:#4ade80;font-weight:600">3</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">1</td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">Cooling Signals</td>
+          <td style="text-align:right;color:#9ca3af;font-weight:600">0</td>
+          <td style="text-align:right;color:#9ca3af;font-weight:600">0</td>
+          <td style="text-align:right;color:#9ca3af;font-weight:600">0</td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">Avg Affordability Index</td>
+          <td style="text-align:right;color:#ef4444;font-weight:600">56.5</td>
+          <td style="text-align:right;color:#4ade80;font-weight:600">63.3</td>
+          <td style="text-align:right;color:#4ade80;font-weight:600">71.9</td>
+        </tr></tbody>
+      </table>
+    </div>
+    
+    
+    <div class="footer-section">
+      <div class="section-title">Market Context</div>
+      
+    <div class="sparkline-row">
+      <div class="sparkline-label">30yr Rate</div>
+      <svg class="sparkline-svg" viewBox="0 0 200 32" preserveAspectRatio="none">
+        <polyline points="0,25 28,23 57,16 85,26 114,31 142,6 171,0 200,5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="200" cy="5" r="3" fill="#ef4444"/>
+      </svg>
+      <div class="spark-val">6.50%</div>
+    </div>
+    <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;margin-left:88px">
+      2016-02-25 – 2025-09-04 (last 8 weeks)
+    </div>
+    
+      <div class="footer-summary">Southwest Riverside County market intelligence is active and tracking key signals. Set ANTHROPIC_API_KEY to enable AI-generated market summaries. Murrieta and Temecula continue to be monitored across all five ZIP codes. Review the signals table and alerts panel for current market conditions. Forecasts are updated on each pipeline run using the latest available data.</div>
+      <div class="sources">
+        <strong>Data Sources:</strong><br>
+        · Redfin Market Tracker — <a href="https://www.redfin.com/news/data-center/" target="_blank">redfin.com/news/data-center</a> (weekly ZIP-level data)<br>
+        · FRED MORTGAGE30US — <a href="https://fred.stlouisfed.org/series/MORTGAGE30US" target="_blank">fred.stlouisfed.org</a> (30-year fixed rate, weekly)<br>
+        · AI Commentary — Anthropic Claude claude-3-5-sonnet (optional, requires API key)<br>
+        · Forecasts — Facebook Prophet with mortgage rate regressor<br>
+        · Coverage: Murrieta (92562, 92563), Temecula (92590, 92591, 92592), Menifee (92584, 92585, 92586) &amp; Wildomar (92595), Southwest Riverside County, CA
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>

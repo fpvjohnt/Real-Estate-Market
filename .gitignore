@@ -1,0 +1,49 @@
+# Environment / secrets
+.env
+*.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# DuckDB database (can be large + contains seeded data)
+data/*.db
+data/*.db.wal
+
+# Raw data downloads (large CSVs)
+data/redfin_raw/
+
+# Output HTML (generated — not source code)
+# output/
+
+# Snapshots folder (large images)
+snapshots/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/

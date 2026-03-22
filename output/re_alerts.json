@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-03-21T03:08:52.901086Z",
+  "summary": {
+    "total": 20,
+    "high": 6,
+    "med": 9,
+    "low": 5
+  },
+  "alerts": [
+    {
+      "priority": "HIGH",
+      "zip_code": "92562",
+      "area_name": "Murrieta West",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "1 active listing at or under $450K in Murrieta West. Cheapest: $406,800 (2bd/2.0ba \u00b7 1,198 sqft) \u2014 STRONG BUY WINDOW market signal.",
+      "triggered_at": "2026-03-21T03:08:52.857409Z"
+    },
+    {
+      "priority": "HIGH",
+      "zip_code": "92563",
+      "area_name": "Murrieta East",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "2 active listings at or under $450K in Murrieta East. Cheapest: $434,990 (2bd/2.0ba \u00b7 1,730 sqft) \u2014 BUY WINDOW market signal.",
+      "triggered_at": "2026-03-21T03:08:52.861463Z"
+    },
+    {
+      "priority": "HIGH",
+      "zip_code": "92586",
+      "area_name": "Sun City (Menifee)",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "6 active listings at or under $450K in Sun City (Menifee). Cheapest: $134,000 (2bd/2.0ba \u00b7 1,172 sqft) \u2014 NEUTRAL market signal.",
+      "triggered_at": "2026-03-21T03:08:52.874304Z"
+    },
+    {
+      "priority": "HIGH",
+      "zip_code": "92591",
+      "area_name": "Temecula Central",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "2 active listings at or under $450K in Temecula Central. Cheapest: $169,000 (2bd/2.0ba) \u2014 BUY WINDOW market signal.",
+      "triggered_at": "2026-03-21T03:08:52.882685Z"
+    },
+    {
+      "priority": "HIGH",
+      "zip_code": "92592",
+      "area_name": "Temecula Wine Country",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "4 active listings at or under $450K in Temecula Wine Country. Cheapest: $365,000 (1bd/1.0ba \u00b7 864 sqft) \u2014 BUY WINDOW market signal.",
+      "triggered_at": "2026-03-21T03:08:52.887343Z"
+    },
+    {
+      "priority": "HIGH",
+      "zip_code": "92595",
+      "area_name": "Wildomar",
+      "alert_type": "BUDGET HOME AVAILABLE",
+      "message": "3 active listings at or under $450K in Wildomar. Cheapest: $399,900 (2bd/2.0ba \u00b7 1,440 sqft) \u2014 NEUTRAL market signal.",
+      "triggered_at": "2026-03-21T03:08:52.893464Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "ALL",
+      "area_name": "Market-Wide",
+      "alert_type": "RATE IMPACT",
+      "message": "30-year fixed rate is 7.00% \u2014 affordability constraints limiting buyer pool across all ZIPs.",
+      "triggered_at": "2026-03-21T03:08:52.861344Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92563",
+      "area_name": "Murrieta East",
+      "alert_type": "LARGE MOVE FORECAST",
+      "message": "Prophet model forecasts a 9.7% price decline over the next 90 days.",
+      "triggered_at": "2026-03-21T03:08:52.864515Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92584",
+      "area_name": "Menifee East",
+      "alert_type": "LARGE MOVE FORECAST",
+      "message": "Prophet model forecasts a 8.2% price increase over the next 90 days.",
+      "triggered_at": "2026-03-21T03:08:52.869918Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92585",
+      "area_name": "Menifee North",
+      "alert_type": "LARGE MOVE FORECAST",
+      "message": "Prophet model forecasts a 5.5% price increase over the next 90 days.",
+      "triggered_at": "2026-03-21T03:08:52.874191Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92586",
+      "area_name": "Sun City (Menifee)",
+      "alert_type": "LARGE MOVE FORECAST",
+      "message": "Prophet model forecasts a 16.4% price increase over the next 90 days.",
+      "triggered_at": "2026-03-21T03:08:52.878269Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92590",
+      "area_name": "Temecula West",
+      "alert_type": "DOM EXPANDING",
+      "message": "Days on market is 73 days (>30) and trending higher \u2014 buyer demand softening.",
+      "triggered_at": "2026-03-21T03:08:52.882578Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92591",
+      "area_name": "Temecula Central",
+      "alert_type": "DOM EXPANDING",
+      "message": "Days on market is 73 days (>30) and trending higher \u2014 buyer demand softening.",
+      "triggered_at": "2026-03-21T03:08:52.887241Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92592",
+      "area_name": "Temecula Wine Country",
+      "alert_type": "DOM EXPANDING",
+      "message": "Days on market is 73 days (>30) and trending higher \u2014 buyer demand softening.",
+      "triggered_at": "2026-03-21T03:08:52.893341Z"
+    },
+    {
+      "priority": "MED",
+      "zip_code": "92595",
+      "area_name": "Wildomar",
+      "alert_type": "LARGE MOVE FORECAST",
+      "message": "Prophet model forecasts a 11.0% price increase over the next 90 days.",
+      "triggered_at": "2026-03-21T03:08:52.897841Z"
+    },
+    {
+      "priority": "LOW",
+      "zip_code": "92562",
+      "area_name": "Murrieta West",
+      "alert_type": "MARKET HEATING",
+      "message": "Sale-to-list ratio at 100.0% (\u2265100%) with tightening DOM \u2014 sellers gaining leverage.",
+      "triggered_at": "2026-03-21T03:08:52.861357Z"
+    },
+    {
+      "priority": "LOW",
+      "zip_code": "92584",
+      "area_name": "Menifee East",
+      "alert_type": "BUY WINDOW OPENING",
+      "message": "High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.",
+      "triggered_at": "2026-03-21T03:08:52.869930Z"
+    },
+    {
+      "priority": "LOW",
+      "zip_code": "92585",
+      "area_name": "Menifee North",
+      "alert_type": "BUY WINDOW OPENING",
+      "message": "High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.",
+      "triggered_at": "2026-03-21T03:08:52.874200Z"
+    },
+    {
+      "priority": "LOW",
+      "zip_code": "92586",
+      "area_name": "Sun City (Menifee)",
+      "alert_type": "BUY WINDOW OPENING",
+      "message": "High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.",
+      "triggered_at": "2026-03-21T03:08:52.878277Z"
+    },
+    {
+      "priority": "LOW",
+      "zip_code": "92595",
+      "area_name": "Wildomar",
+      "alert_type": "BUY WINDOW OPENING",
+      "message": "High inventory, elevated DOM (28 days), and stabilizing price cuts suggest a buyer-favorable window.",
+      "triggered_at": "2026-03-21T03:08:52.897849Z"
+    }
+  ]
+}

@@ -1,11 +1,10 @@
-# Real Estate Intelligence Tool
-## Southwest Riverside County — Murrieta & Temecula, CA
+# Housing market dashboard for Southwest Riverside County
 
-A production-grade market intelligence platform that ingests free public data, computes
-derived signals, runs Prophet price forecasts, fires threshold alerts, generates AI commentary
-via Claude, and renders a self-contained dark-mode HTML dashboard.
+A Python pipeline combines housing data from Redfin and mortgage rates from FRED to compare prices, inventory and selling times in Murrieta and Temecula. It stores observations in DuckDB, generates forecasts with Prophet and produces an HTML dashboard.
 
----
+**[View the saved dashboard source](output/re_dashboard.html) · [Inspect the market signals](output/re_signals.json) · [Follow the pipeline](scripts/run_re.py)**
+
+For a quick review, download the repository and open `output/re_dashboard.html` in your browser. The saved dashboard is a snapshot. See [Running the Platform](#running-the-platform) to rebuild it with new data. Forecasts are estimates and AI commentary is optional.
 
 ## ZIP Code Coverage
 
@@ -67,17 +66,17 @@ The platform works without a FRED API key — the public CSV endpoint is used di
 The `re_insights.py` script uses Claude to generate plain-English market commentary.
 
 To enable AI commentary:
-1. Get a free API key at: **https://console.anthropic.com/**
+1. Obtain an API key from **https://console.anthropic.com/**
 2. Set the environment variable:
 
 **Windows (Command Prompt):**
 ```cmd
-set ANTHROPIC_API_KEY=sk-ant-your-key-here
+set ANTHROPIC_API_KEY=YOUR_API_KEY
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:ANTHROPIC_API_KEY = "sk-ant-your-key-here"
+$env:ANTHROPIC_API_KEY = "YOUR_API_KEY"
 ```
 
 **Permanent (Windows System Environment Variables):**
